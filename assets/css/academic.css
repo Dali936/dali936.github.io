@@ -537,3 +537,11 @@ ol.bibliography {
     margin-inline: auto;
   }
 }
+
+@media (max-width: 23.25rem) {
+  .contact-links {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-items: start;
+  }
+}

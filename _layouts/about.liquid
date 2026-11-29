@@ -29,6 +29,11 @@ layout: academic
         {% if socials.github_username %}
           <a href="https://github.com/{{ socials.github_username }}"><span class="icon icon-brand" aria-hidden="true">&#xf09b;</span> GitHub</a>
         {% endif %}
+        {% if socials.cv_pdf %}
+          <a href="{{ socials.cv_pdf | relative_url }}" type="application/pdf" title="English CV (PDF)" target="_blank" rel="noopener">
+            <span class="icon" aria-hidden="true">&#xf15c;</span> CV
+          </a>
+        {% endif %}
       </nav>
     {% endif %}
   </div>

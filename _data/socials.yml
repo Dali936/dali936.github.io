@@ -9,7 +9,7 @@
 # arxiv_id: # your arXiv author ID
 # blogger_url: # your blogger URL
 # bluesky_url: # your bluesky URL
-# cv_pdf: # path to your CV PDF file, e.g. /assets/pdf/cv.pdf
+cv_pdf: /assets/pdf/Da-Li-CV.pdf
 # dblp_url: # your DBLP profile url
 # discord_id: # your discord id (18-digit unique numerical identifier)
 email: li944104439@gmail.com # your email address
