@@ -20,8 +20,6 @@ research_intro: >
   [Guangming Laboratory](https://www.gml.ac.cn/) focused on point cloud analysis.
 ---
 
-I'm a researcher at [DH Robotics](https://en.dh-robotics.com/). I reconstruct 3D hand and object motion from videos of people handling objects, then retarget those motions to robot hands to create demonstrations for training dexterous manipulation policies.
-
-Prior to that, I was a master's student at **Shenzhen University**.
+I'm a researcher at [DH Robotics](https://en.dh-robotics.com/). Prior to that, I was a master's student at Shenzhen University. I reconstruct 3D hand and object motion from videos of people handling objects, then retarget those motions to robot hands to create demonstrations for training dexterous manipulation policies.
 
 I developed methods for tracking hands and objects in first-person video at [Transcengram](https://www.transcengram.com/). At [Intellindust](https://intellindust-ai-lab.github.io/), I worked with [Xi Shen](https://xishen0220.github.io/) on SKEL-CF, which recovers a body mesh and biomechanical skeleton from a single image.
