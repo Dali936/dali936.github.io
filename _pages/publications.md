@@ -1,20 +1,16 @@
 ---
-layout: page
+layout: academic
 permalink: /publications/
-title: publications
-description: publications by categories in reversed chronological order.
+title: Publications
+description: Research publications by Da Li on human reconstruction and 3D point cloud analysis.
+publication_search: true
 nav: true
 nav_order: 2
 ---
 
-<!-- _pages/publications.md -->
-
-<!-- Bibsearch Feature -->
-
-{% include bib_search.liquid %}
-
 <div class="publications">
-
-{% bibliography %}
-
+  {% bibliography --template publication %}
 </div>
+{% if site.bib_search %}
+  <p id="bibsearch-empty" role="status" hidden>No publications match your search.</p>
+{% endif %}

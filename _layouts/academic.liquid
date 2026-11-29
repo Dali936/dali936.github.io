@@ -1,0 +1,97 @@
+---
+---
+{% capture author_name %}{{ site.first_name }}{% if site.middle_name %} {{ site.middle_name }}{% endif %} {{ site.last_name }}{% endcapture %}
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    {% include metadata.liquid %}
+    {% if page.redirect %}
+      {% if page.redirect == true %}
+        {% assign destination = '/' | relative_url %}
+      {% else %}
+        {% assign destination = page.redirect | relative_url %}
+      {% endif %}
+      <meta http-equiv="refresh" content="3; url={{ destination }}">
+    {% endif %}
+    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/academic.css' | relative_url | bust_file_cache }}">
+    {% if site.icon.size <= 4 and site.icon != blank %}
+      <link
+        rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+      >
+    {% elsif site.icon != blank %}
+      <link rel="icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url }}">
+    {% endif %}
+    {% if site.enable_darkmode %}
+      <script src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>
+      <script>
+        initTheme();
+      </script>
+    {% endif %}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      {% unless page.url == '/' %}
+        <a class="site-name" href="{{ '/' | relative_url }}">{{ author_name }}</a>
+      {% endunless %}
+      <div class="site-nav-links">
+        <a
+          href="{{ '/' | relative_url }}"
+          {% if page.url == '/' %}
+            aria-current="page"
+          {% endif %}
+          >About</a
+        >
+        <a
+          href="{{ '/publications/' | relative_url }}"
+          {% if page.url == '/publications/' %}
+            aria-current="page"
+          {% endif %}
+          >Publications</a
+        >
+        <a
+          href="{{ '/news/' | relative_url }}"
+          {% if page.url == '/news/' %}
+            aria-current="page"
+          {% elsif page.collection == 'news' %}
+            aria-current="location"
+          {% endif %}
+          >News</a
+        >
+      </div>
+    </nav>
+    <main class="site-content{% unless page.url == '/' %} inner-page{% endunless %}" id="main">
+      {% unless page.url == '/' %}
+        <header class="page-heading">
+          <div>
+            {% if page.collection == 'news' %}
+              <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+            {% endif %}
+            <h1>{{ page.title }}</h1>
+          </div>
+          {% if page.publication_search %}{% include bib_search.liquid %}{% endif %}
+        </header>
+      {% endunless %}
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      {% if site.contact_note and page.social %}
+        <p>{{ site.contact_note | strip }}</p>
+      {% endif %}
+      <div class="footer-line">
+        <span
+          >&copy; {{ site.time | date: '%Y' }}
+          {{ author_name }}. {{ site.footer_text -}}
+        </span>
+        {% if site.enable_darkmode %}
+          <button type="button" id="light-toggle" title="Change color theme">
+            Theme <span class="theme-auto">Auto</span><span class="theme-light">Light</span><span class="theme-dark">Dark</span>
+          </button>
+        {% endif %}
+      </div>
+    </footer>
+  </body>
+</html>

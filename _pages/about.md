@@ -2,30 +2,26 @@
 layout: about
 title: about
 permalink: /
-subtitle: "Email: li944104439@gmail.com"
 
 profile:
-  align: right
   image: Da_Li_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: ""
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+selected_papers: true
+social: true
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: true
+  scrollable: true
+  limit: 5
 
-latest_posts:
-  enabled: false
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+research_intro: >
+  I work on reconstructing people and their surroundings from monocular video, estimating body motion, scene geometry,
+  and the camera trajectory in a shared coordinate frame. My earlier work at [VCC](https://vcc.tech/index) and
+  [Guangming Laboratory](https://www.gml.ac.cn/) focused on point cloud analysis.
 ---
 
-I am currently a third-year master student at Shenzhen University. I spent years at [VCC](https://vcc.tech/index) and [GM lab](https://www.gml.ac.cn/) focusing on point cloud analysis, and served as an intern at [Intellidust](https://github.com/Intellindust-AI-Lab/) under the supervision of [Xi Shen](https://xishen0220.github.io/), working on human mesh and skeleton recovery.
+I'm a researcher at [DH Robotics](https://en.dh-robotics.com/). I reconstruct 3D hand and object motion from videos of people handling objects, then retarget those motions to robot hands to create demonstrations for training dexterous manipulation policies.
 
-My research interests include human modeling, human motion generation, and human–scene interaction, with a broader focus on 3D vision and end-to-end scene reconstruction.
+Previously, I developed methods for tracking hands and objects in first-person video at [Transcengram](https://www.transcengram.com/). At [Intellindust](https://intellindust-ai-lab.github.io/), I worked with [Xi Shen](https://xishen0220.github.io/) on SKEL-CF, which recovers a body mesh and biomechanical skeleton from a single image.
 
-I am especially interested in extending these capabilities toward virtual and augmented reality systems, and in building immersive digital worlds with coherent geometry, motion, and interaction.
+I earned my M.S. in Artificial Intelligence from **Shenzhen University** in 2026 and my B.Eng. in Software Engineering from **Southwest Petroleum University** in 2023.

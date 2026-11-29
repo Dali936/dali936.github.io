@@ -1,9 +1,12 @@
 import { highlightSearchTerm } from "./highlight-search-term.js";
 
 document.addEventListener("DOMContentLoaded", function () {
-  // actual bibsearch logic
+  const input = document.getElementById("bibsearch");
+  const emptyMessage = document.getElementById("bibsearch-empty");
   const filterItems = (searchTerm) => {
+    searchTerm = searchTerm.trim().toLowerCase();
     document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
+    if (emptyMessage) emptyMessage.hidden = true;
 
     // highlight-search-term
     if (CSS.highlights) {
@@ -48,20 +51,20 @@ document.addEventListener("DOMContentLoaded", function () {
         element.classList.add("unloaded");
       }
     });
+    if (emptyMessage) emptyMessage.hidden = Boolean(document.querySelector(".bibliography > li:not(.unloaded)"));
   };
 
   const updateInputField = () => {
     const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
-    document.getElementById("bibsearch").value = hashValue;
+    input.value = hashValue;
     filterItems(hashValue);
   };
 
   // Sensitive search. Only start searching if there's been no input for 300 ms
   let timeoutId;
-  document.getElementById("bibsearch").addEventListener("input", function () {
+  input.addEventListener("input", function () {
     clearTimeout(timeoutId); // Clear the previous timeout
-    const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+    timeoutId = setTimeout(() => filterItems(input.value), 150);
   });
 
   window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes

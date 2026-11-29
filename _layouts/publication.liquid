@@ -1,0 +1,63 @@
+---
+---
+{% assign title_url = entry.project | default: entry.paper | default: entry.code %}
+<article class="paper" id="{{ entry.key }}">
+  {% if site.enable_publication_thumbnails and entry.preview %}
+    {% assign preview = entry.preview %}
+    {% unless preview contains '://' %}
+      {% assign preview = preview | prepend: '/assets/img/publication_preview/' %}
+    {% endunless %}
+    {% assign figure_alt = entry.title | strip_html | prepend: 'Figure from ' | escape %}
+    <a class="paper-figure" href="{{ preview | relative_url }}" aria-label="Enlarge figure for {{ entry.title | strip_html | escape }}">
+      {% if preview contains '://' %}
+        <img src="{{ preview }}" alt="{{ figure_alt }}" loading="lazy" decoding="async">
+      {% else %}
+        {% include figure.liquid path=preview alt=figure_alt sizes="(max-width: 34rem) 16rem, (max-width: 44rem) 8rem, 10.75rem" loading="lazy" %}
+      {% endif %}
+    </a>
+  {% endif %}
+  <div class="paper-text">
+    <h3>
+      {% if title_url -%}
+        <a href="{{ title_url }}">{{ entry.title }}</a>
+      {%- else -%}
+        {{- entry.title -}}
+      {%- endif %}
+    </h3>
+    <p class="paper-authors">
+      {%- for author in entry.author_array -%}
+        {%- unless forloop.first %}, {% endunless -%}
+        {%- if site.scholar.last_name contains author.last and site.scholar.first_name contains author.first -%}
+          <strong>
+            {{- author.first }}
+            {{ author.last -}}
+          </strong>
+        {%- else -%}
+          {{ author.first }}
+          {{ author.last }}
+        {%- endif -%}
+      {%- endfor -%}
+    </p>
+    <p class="paper-venue">
+      {% assign venue = entry.booktitle | default: entry.journal %}
+      {% if venue -%}
+        <em>{{ venue }}</em>,
+      {% endif -%}
+      {{- entry.year }}
+    </p>
+    <div class="paper-links">
+      {% if entry.project -%}
+        <a href="{{ entry.project }}">Project page</a>
+      {%- endif %}
+      {% if entry.paper -%}
+        <a href="{{ entry.paper }}">Paper</a>
+      {%- endif %}
+      {% if entry.code -%}
+        <a href="{{ entry.code }}">Code</a>
+      {%- endif %}
+    </div>
+    {% if entry.summary %}
+      <p class="paper-summary">{{ entry.summary }}</p>
+    {% endif %}
+  </div>
+</article>

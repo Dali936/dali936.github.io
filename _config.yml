@@ -9,12 +9,12 @@ last_name: Li
 contact_note: >
   Email is the best way to reach me for research discussion or collaboration.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal website of Da Li, a master student at Shenzhen University working on human modeling,
-  motion generation, human-scene interaction, and 3D vision.
+  Da Li is a researcher at DH Robotics working on 3D hand-object reconstruction, human-to-robot
+  retargeting, and dexterous manipulation.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Da Li, Shenzhen University, 3D vision, human modeling, motion generation, human-scene interaction, point cloud analysis
+keywords: Da Li, DH Robotics, Shenzhen University, 3D vision, hand-object reconstruction, dexterous manipulation, human-scene reconstruction, point cloud analysis
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -141,8 +141,6 @@ collections:
   books:
     output: true
   news:
-    defaults:
-      layout: post
     output: true
   projects:
     output: true
@@ -222,6 +220,11 @@ plugins:
 
 # Sitemap settings
 defaults:
+  - scope:
+      path: ""
+      type: news
+    values:
+      layout: academic
   - scope:
       path: "assets"
     values:

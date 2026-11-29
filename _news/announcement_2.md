@@ -1,5 +1,5 @@
 ---
-layout: post
+title: SKEL-CF accepted at ECCV 2026
 date: 2026-07-04 10:00:00+0800
 inline: true
 related_posts: false

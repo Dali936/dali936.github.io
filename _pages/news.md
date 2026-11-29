@@ -1,6 +1,6 @@
 ---
-layout: page
-title: news
+layout: academic
+title: News
 permalink: /news/
 ---
 
