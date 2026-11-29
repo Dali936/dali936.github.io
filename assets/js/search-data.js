@@ -23,6 +23,13 @@ ninja.data = [{
           title: '🎉 Our paper Point-Selection Fine-Tuning Framework for Robust Point Cloud Classification has been...',
           description: "",
           section: "News",},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/assets/pdf/Da-Li-CV.pdf", "_blank");
+        },
+      },{
         id: 'social-email',
         title: 'email',
         section: 'Socials',
