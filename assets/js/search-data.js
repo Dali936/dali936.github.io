@@ -10,8 +10,8 @@ ninja.data = [{
       window.location.href = "/";
     },
   },{id: "nav-publications",
-          title: "publications",
-          description: "publications by categories in reversed chronological order.",
+          title: "Publications",
+          description: "Research publications by Da Li on human reconstruction and 3D point cloud analysis.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
