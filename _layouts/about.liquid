@@ -8,7 +8,7 @@ layout: academic
     {% assign portrait = page.profile.image | prepend: '/assets/img/' %}
     {% assign portrait_alt = author_name | prepend: 'Portrait of ' %}
     <a class="portrait" href="{{ portrait | relative_url | bust_file_cache }}" aria-label="View full-size portrait of {{ author_name }}">
-      {% include figure.liquid path=portrait alt=portrait_alt width=1086 height=1448 sizes="(max-width: 44rem) 12.5rem, 15.5rem" loading="eager" fetchpriority="high" cache_bust=true %}
+      {% include figure.liquid path=portrait alt=portrait_alt width=1086 height=1086 sizes="(max-width: 44rem) 12.5rem, 15.5rem" loading="eager" fetchpriority="high" cache_bust=true %}
     </a>
   {% endif %}
   <div class="biography">
