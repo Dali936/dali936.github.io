@@ -22,6 +22,9 @@ ninja.data = [{
           section: "News",},{id: "news-our-paper-point-selection-fine-tuning-framework-for-robust-point-cloud-classification-has-been-accepted-to-prcv-2026",
           title: '🎉 Our paper Point-Selection Fine-Tuning Framework for Robust Point Cloud Classification has been...',
           description: "",
+          section: "News",},{id: "news-our-paper-movelo-world-grounded-human-motion-recovery-with-feedback-from-conditional-velocity-field-is-now-on-arxiv-explore-the-interactive-4d-reconstructions-on-the-project-page",
+          title: '🎉 Our paper MoVelo: World-Grounded Human Motion Recovery with Feedback from Conditional Velocity...',
+          description: "",
           section: "News",},{
         id: 'social-cv',
         title: 'CV',
