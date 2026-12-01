@@ -13,11 +13,6 @@ announcements:
   enabled: true
   scrollable: true
   limit: 5
-
-research_intro: >
-  I work on reconstructing people and their surroundings from monocular video, estimating body motion, scene geometry,
-  and the camera trajectory in a shared coordinate frame. My earlier work at [VCC](https://vcc.tech/index) and
-  [Guangming Laboratory](https://www.gml.ac.cn/) focused on point cloud analysis.
 ---
 
 I'm a researcher at [DH Robotics](https://en.dh-robotics.com/). Prior to that, I was a master's student at Shenzhen University. I reconstruct 3D hand and object motion from videos of people handling objects, then retarget those motions to robot hands to create demonstrations for training dexterous manipulation policies.
