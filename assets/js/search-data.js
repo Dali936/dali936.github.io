@@ -16,7 +16,12 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "news-our-paper-skel-cf-coarse-to-fine-biomechanical-skeleton-and-surface-mesh-recovery-has-been-accepted-to-eccv-2026",
+        },{id: "blogs-what-if-we-solved-simulation-first",
+          title: 'What If We Solved Simulation First?',
+          description: "How large language models could turn centuries of scientific knowledge into training experience for robots.",
+          section: "Blogs",handler: () => {
+              window.location.href = "/blogs/solve-sim-first/";
+            },},{id: "news-our-paper-skel-cf-coarse-to-fine-biomechanical-skeleton-and-surface-mesh-recovery-has-been-accepted-to-eccv-2026",
           title: '🎉 Our paper SKEL-CF: Coarse-to-Fine Biomechanical Skeleton and Surface Mesh Recovery has been...',
           description: "",
           section: "News",},{id: "news-our-paper-point-selection-fine-tuning-framework-for-robust-point-cloud-classification-has-been-accepted-to-prcv-2026",
