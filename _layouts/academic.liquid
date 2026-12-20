@@ -60,13 +60,22 @@
           {% endif %}
           >News</a
         >
+        <a
+          href="{{ '/blogs/' | relative_url }}"
+          {% if page.url == '/blogs/' %}
+            aria-current="page"
+          {% elsif page.collection == 'blogs' %}
+            aria-current="location"
+          {% endif %}
+          >Blogs</a
+        >
       </div>
     </nav>
     <main class="site-content{% unless page.url == '/' %} inner-page{% endunless %}" id="main">
       {% unless page.url == '/' %}
         <header class="page-heading">
           <div>
-            {% if page.collection == 'news' %}
+            {% if page.collection == 'news' or page.collection == 'blogs' %}
               <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
             {% endif %}
             <h1>{{ page.title }}</h1>
@@ -74,7 +83,11 @@
           {% if page.publication_search %}{% include bib_search.liquid %}{% endif %}
         </header>
       {% endunless %}
-      {{ content }}
+      {% if page.collection == 'blogs' %}
+        <article class="blog-post">{{ content }}</article>
+      {% else %}
+        {{ content }}
+      {% endif %}
     </main>
 
     <footer class="site-footer">

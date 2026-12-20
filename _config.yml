@@ -138,6 +138,9 @@ newsletter:
 # -----------------------------------------------------------------------------
 
 collections:
+  blogs:
+    output: true
+    permalink: /blogs/:path/
   books:
     output: true
   news:
@@ -220,6 +223,11 @@ plugins:
 
 # Sitemap settings
 defaults:
+  - scope:
+      path: ""
+      type: blogs
+    values:
+      layout: academic
   - scope:
       path: ""
       type: news
